@@ -1,0 +1,13 @@
+usecase_id: ecommerce
+name: "Flipkart Product Catalog QA"
+description: "Answer customer questions about a 50-product Flipkart-style catalog across 8 categories"
+
+data_source:
+  type: catalog
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+
+benchmark:
+  questions_file: data/benchmarks/ecommerce.json

@@ -1,0 +1,170 @@
+[
+  {
+    "qid": "CC01",
+    "question": "What is the main Celery app class and what are its primary responsibilities? Which file defines it?",
+    "keywords": ["Celery", "app", "config", "tasks", "finalize", "App"],
+    "category": "architecture"
+  },
+  {
+    "qid": "CC02",
+    "question": "How is the worker architecture organized internally? What are the main components and how do they relate to each other?",
+    "keywords": ["worker", "consumer", "heartbeat", "control", "blueprint", "pool", "loop"],
+    "category": "architecture"
+  },
+  {
+    "qid": "CC03",
+    "question": "What result backends does Celery support? Name at least four and mention where they are defined in the codebase.",
+    "keywords": ["backend", "redis", "amqp", "database", "cache", "filesystem", "backends"],
+    "category": "architecture"
+  },
+  {
+    "qid": "CC04",
+    "question": "What is the role of the beat scheduler and how does it decide when to run periodic tasks?",
+    "keywords": ["beat", "scheduler", "schedule", "periodic", "entry", "tick", "apply_async"],
+    "category": "architecture"
+  },
+  {
+    "qid": "CC05",
+    "question": "How does Celery's canvas system work? What workflow primitives does it provide and in which file are they defined?",
+    "keywords": ["canvas", "chain", "group", "chord", "signature", "delay", "Signature"],
+    "category": "architecture"
+  },
+  {
+    "qid": "CC06",
+    "question": "What happens when task.apply_async() is called? Trace the execution path from the task call to the broker.",
+    "keywords": ["apply_async", "broker", "publish", "producer", "message", "queue", "routing_key"],
+    "category": "execution_flow"
+  },
+  {
+    "qid": "CC07",
+    "question": "How does the worker receive a task message from the broker and dispatch it for execution?",
+    "keywords": ["consumer", "receive", "message", "execute", "request", "pool", "strategy"],
+    "category": "execution_flow"
+  },
+  {
+    "qid": "CC08",
+    "question": "How does task retry work? What happens step by step when self.retry() is called inside a task?",
+    "keywords": ["retry", "max_retries", "countdown", "Retry", "raise", "requeue", "exc"],
+    "category": "execution_flow"
+  },
+  {
+    "qid": "CC09",
+    "question": "How does chord execution work? What happens after all tasks in the header group complete?",
+    "keywords": ["chord", "header", "body", "callback", "unlock", "join", "backend"],
+    "category": "execution_flow"
+  },
+  {
+    "qid": "CC10",
+    "question": "When is a task message acknowledged by the worker? What is the difference between acking before and after execution?",
+    "keywords": ["ack", "acks_late", "reject", "requeue", "acknowledge", "message"],
+    "category": "execution_flow"
+  },
+  {
+    "qid": "CC11",
+    "question": "How does task revocation work? How does the worker know a task has been revoked?",
+    "keywords": ["revoke", "revoked", "discard", "terminate", "control", "state"],
+    "category": "execution_flow"
+  },
+  {
+    "qid": "CC12",
+    "question": "How do you configure Celery using a Python configuration object or module? What methods are available?",
+    "keywords": ["config_from_object", "conf", "namespace", "update", "settings"],
+    "category": "configuration"
+  },
+  {
+    "qid": "CC13",
+    "question": "What configuration options control how tasks are serialized and deserialized? Which serializers are supported?",
+    "keywords": ["task_serializer", "accept_content", "json", "msgpack", "pickle", "content_type"],
+    "category": "configuration"
+  },
+  {
+    "qid": "CC14",
+    "question": "How do you configure Celery to use Redis as both the message broker and the result backend?",
+    "keywords": ["broker_url", "result_backend", "redis", "REDIS"],
+    "category": "configuration"
+  },
+  {
+    "qid": "CC15",
+    "question": "What concurrency pool options does Celery support for workers and how do they differ?",
+    "keywords": ["worker_concurrency", "pool", "prefork", "solo", "gevent", "eventlet", "threads"],
+    "category": "configuration"
+  },
+  {
+    "qid": "CC16",
+    "question": "How do task time limits work in Celery? What is the difference between a hard and a soft time limit?",
+    "keywords": ["task_time_limit", "soft_time_limit", "SoftTimeLimitExceeded", "TimeLimitExceeded", "signal"],
+    "category": "configuration"
+  },
+  {
+    "qid": "CC17",
+    "question": "How do you define a Celery task using the @app.task or @shared_task decorator? What are the key parameters?",
+    "keywords": ["task", "decorator", "bind", "name", "shared_task", "base", "app.task"],
+    "category": "api"
+  },
+  {
+    "qid": "CC18",
+    "question": "What parameters does apply_async accept? Describe the most important ones.",
+    "keywords": ["args", "kwargs", "countdown", "eta", "expires", "queue", "link", "priority"],
+    "category": "api"
+  },
+  {
+    "qid": "CC19",
+    "question": "How do you inspect a running worker's current state? What inspection commands are available?",
+    "keywords": ["inspect", "active", "reserved", "stats", "ping", "query_task"],
+    "category": "api"
+  },
+  {
+    "qid": "CC20",
+    "question": "How does the AsyncResult class work? What methods and properties does it expose for checking task status?",
+    "keywords": ["AsyncResult", "get", "ready", "successful", "failed", "state", "result"],
+    "category": "api"
+  },
+  {
+    "qid": "CC21",
+    "question": "How does Celery handle broker connection failures and retries? What retry policy is applied?",
+    "keywords": ["ensure", "retry", "connection", "kombu", "retry_policy", "max_retries", "errback"],
+    "category": "api"
+  },
+  {
+    "qid": "CC22",
+    "question": "What task lifecycle callbacks are available and how do you implement custom failure handling?",
+    "keywords": ["on_failure", "on_retry", "on_success", "after_return", "exc", "einfo"],
+    "category": "error_handling"
+  },
+  {
+    "qid": "CC23",
+    "question": "What is the exact difference between task_time_limit and task_soft_time_limit in terms of which signals are sent?",
+    "keywords": ["soft_time_limit", "time_limit", "SoftTimeLimitExceeded", "TimeLimitExceeded", "SIGUSR1", "SIGKILL"],
+    "category": "error_handling"
+  },
+  {
+    "qid": "CC24",
+    "question": "How does Celery handle the case where a worker crashes while executing a task?",
+    "keywords": ["crash", "acks_late", "recover", "requeue", "reject", "lost", "worker_lost"],
+    "category": "error_handling"
+  },
+  {
+    "qid": "CC25",
+    "question": "How do errors propagate through a chord or group? What happens if one task in a group fails?",
+    "keywords": ["chord", "error", "propagate", "GroupResult", "fail", "callback", "exception"],
+    "category": "error_handling"
+  },
+  {
+    "qid": "CC26",
+    "question": "How does the kombu library integrate with Celery? What role does it play in message transport?",
+    "keywords": ["kombu", "connection", "producer", "consumer", "exchange", "transport", "pool"],
+    "category": "cross_module"
+  },
+  {
+    "qid": "CC27",
+    "question": "How does Celery's app loader system work? How does autodiscovery of tasks work?",
+    "keywords": ["loader", "autodiscover", "autodiscover_tasks", "import", "default_loader", "CELERY_IMPORTS"],
+    "category": "cross_module"
+  },
+  {
+    "qid": "CC28",
+    "question": "What signals does Celery fire during the task lifecycle and worker lifecycle? Where are they defined?",
+    "keywords": ["signal", "signals", "task_prerun", "task_postrun", "worker_ready", "connect"],
+    "category": "cross_module"
+  }
+]

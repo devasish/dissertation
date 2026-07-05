@@ -1,0 +1,62 @@
+[
+  {
+    "qid": "CF01",
+    "question": "What is the high-level architecture of our systems as described in the wiki?",
+    "keywords": ["architecture", "system", "service", "component"],
+    "category": "simple_lookup"
+  },
+  {
+    "qid": "CF02",
+    "question": "What is the API authentication mechanism documented here?",
+    "keywords": ["auth", "token", "oauth", "key", "header"],
+    "category": "simple_lookup"
+  },
+  {
+    "qid": "CF03",
+    "question": "How do we onboard a new microservice? What steps are required?",
+    "keywords": ["onboard", "service", "step", "register", "deploy"],
+    "category": "simple_lookup"
+  },
+  {
+    "qid": "CF04",
+    "question": "What is the deployment process? What environments exist?",
+    "keywords": ["deploy", "staging", "production", "release", "CI", "CD"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CF05",
+    "question": "What monitoring and alerting tools do we use? How do we debug production issues?",
+    "keywords": ["monitor", "alert", "log", "metric", "debug"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CF06",
+    "question": "What are the incident response procedures?",
+    "keywords": ["incident", "response", "escalate", "on-call", "pagerduty"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CF07",
+    "question": "What are the coding standards or style guidelines followed by the team?",
+    "keywords": ["style", "lint", "format", "standard", "guideline"],
+    "category": "comparison"
+  },
+  {
+    "qid": "CF08",
+    "question": "How does data flow through the system? What are the main data pipelines?",
+    "keywords": ["data", "flow", "pipeline", "kafka", "stream", "event"],
+    "category": "comparison"
+  },
+  {
+    "qid": "CF09",
+    "question": "What security practices or compliance requirements are documented?",
+    "keywords": ["security", "compliance", "GDPR", "encrypt", "PII"],
+    "category": "multi_hop"
+  },
+  {
+    "qid": "CF10",
+    "question": "How do I get access to the production database or data warehouse?",
+    "keywords": ["access", "database", "permission", "request", "production"],
+    "category": "multi_hop"
+  }
+]

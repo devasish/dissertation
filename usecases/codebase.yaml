@@ -1,0 +1,40 @@
+usecase_id: codebase
+name: "Codebase Q&A"
+description: "Answer questions about source-code repos — APIs, logic, debugging, adding features"
+
+data_source:
+  type: codebase
+  # Paths to index. Can be absolute or relative to the project root.
+  # Add multiple repos here — all are indexed together.
+  paths:
+    - .   # default: the dissertation repo itself (change this in the UI or here)
+  include_extensions:
+    - ".py"
+    - ".js"
+    - ".ts"
+    - ".tsx"
+    - ".java"
+    - ".go"
+    - ".md"
+    - ".yaml"
+    - ".json"
+    - ".sh"
+  exclude_dirs:
+    - "node_modules"
+    - "__pycache__"
+    - ".git"
+    - "venv"
+    - ".venv"
+    - "dist"
+    - "build"
+    - "target"
+    - ".mypy_cache"
+    - ".pytest_cache"
+  chunk_lines: 80  # max lines shown per READ (without explicit line range)
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+
+benchmark:
+  questions_file: data/benchmarks/codebase.json

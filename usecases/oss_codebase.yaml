@@ -1,0 +1,28 @@
+usecase_id: oss_codebase
+name: "Celery OSS Codebase Q&A"
+description: >
+  Answer architectural, execution-flow, configuration, API, error-handling, and
+  cross-module dependency questions about the Celery distributed task queue
+  (v5.4.0). Primary benchmark domain for CAHF dissertation validation.
+  Simulates the developer-agent use case at Flipkart where engineers query
+  large internal codebases to understand architecture and debug issues.
+
+data_source:
+  type: codebase
+  paths:
+    - data/oss/celery-src/celery
+  include_extensions:
+    - ".py"
+  exclude_dirs:
+    - "__pycache__"
+    - ".git"
+    - "tests"
+    - "t"
+  chunk_lines: 80
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+
+benchmark:
+  questions_file: data/benchmarks/oss_codebase.json

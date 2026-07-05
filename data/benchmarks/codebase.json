@@ -1,0 +1,62 @@
+[
+  {
+    "qid": "CB01",
+    "question": "What is the main entry point of this application?",
+    "keywords": ["main", "entry", "app", "run", "start"],
+    "category": "simple_lookup"
+  },
+  {
+    "qid": "CB02",
+    "question": "What external dependencies or libraries does this project use?",
+    "keywords": ["import", "require", "dependency", "package", "library"],
+    "category": "simple_lookup"
+  },
+  {
+    "qid": "CB03",
+    "question": "How is configuration managed in this codebase? Where are config values stored?",
+    "keywords": ["config", "env", "environment", "settings"],
+    "category": "simple_lookup"
+  },
+  {
+    "qid": "CB04",
+    "question": "What API endpoints does this application expose? List them with their HTTP methods.",
+    "keywords": ["api", "endpoint", "route", "GET", "POST"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CB05",
+    "question": "How is authentication or authorization handled in this codebase?",
+    "keywords": ["auth", "token", "login", "permission", "access"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CB06",
+    "question": "What is the database or data storage layer? How are database connections managed?",
+    "keywords": ["database", "db", "connection", "query", "store"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CB07",
+    "question": "Are there any test files? What testing framework is used?",
+    "keywords": ["test", "spec", "pytest", "jest", "unit", "assert"],
+    "category": "filtering"
+  },
+  {
+    "qid": "CB08",
+    "question": "How is error handling done? Are there try-catch blocks or custom error classes?",
+    "keywords": ["error", "exception", "try", "catch", "handle"],
+    "category": "comparison"
+  },
+  {
+    "qid": "CB09",
+    "question": "What design patterns are used in this codebase (e.g. factory, singleton, observer)?",
+    "keywords": ["class", "pattern", "design", "interface", "abstract"],
+    "category": "comparison"
+  },
+  {
+    "qid": "CB10",
+    "question": "How would you add a new feature that requires a new API endpoint? Walk through the files to modify.",
+    "keywords": ["route", "handler", "controller", "model", "schema"],
+    "category": "multi_hop"
+  }
+]

@@ -1,0 +1,35 @@
+usecase_id: confluence
+name: "Confluence Knowledge Base QA"
+description: "Answer questions from Confluence documentation pages"
+
+data_source:
+  type: confluence
+  label: "Engineering Wiki"
+  # Add pages as pre-downloaded markdown/text files or inline content.
+  #
+  # Option A — file-based (recommended for Confluence exports):
+  # pages:
+  #   - title: "API Design Guidelines"
+  #     file_path: data/confluence/api_design_guidelines.md
+  #     tags: [api, design]
+  #   - title: "Deployment Runbook"
+  #     file_path: data/confluence/deployment_runbook.md
+  #     tags: [ops, deployment]
+  #
+  # Option B — inline (for small pages or testing):
+  # pages:
+  #   - title: "Service Overview"
+  #     content: |
+  #       # Flipkart Search Service
+  #       The search service handles ...
+  #     tags: [search, overview]
+  #
+  # Leave empty here and configure via the Streamlit UI.
+  pages: []
+
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+
+benchmark:
+  questions_file: data/benchmarks/confluence.json
